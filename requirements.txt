@@ -1,0 +1,8 @@
+jsonschema>=4.21.0
+sentence-transformers>=2.6.1
+qdrant-client>=1.9.0  # retrieval.py supports both legacy search() and current query_points() APIs
+pandas>=2.2.0
+matplotlib>=3.8.0
+numpy>=1.26.0
+ijson>=3.2.3
+streamlit>=1.33.0

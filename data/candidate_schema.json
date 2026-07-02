@@ -1,0 +1,125 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "HireLens Candidate Schema (Redrob-style nested profile)",
+  "type": "object",
+  "required": ["candidate_id", "profile", "skills"],
+  "properties": {
+    "candidate_id": {
+      "type": ["string", "integer"]
+    },
+    "profile": {
+      "type": "object",
+      "required": ["anonymized_name", "current_title", "years_of_experience"],
+      "properties": {
+        "anonymized_name": { "type": "string", "minLength": 1 },
+        "headline": { "type": "string" },
+        "summary": { "type": "string" },
+        "location": { "type": "string" },
+        "country": { "type": "string" },
+        "years_of_experience": { "type": "number", "minimum": 0 },
+        "current_title": { "type": "string" },
+        "current_company": { "type": "string" },
+        "current_company_size": { "type": "string" },
+        "current_industry": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "career_history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "company": { "type": "string" },
+          "title": { "type": "string" },
+          "start_date": { "type": ["string", "null"] },
+          "end_date": { "type": ["string", "null"] },
+          "duration_months": { "type": ["number", "null"] },
+          "is_current": { "type": "boolean" },
+          "industry": { "type": "string" },
+          "company_size": { "type": "string" },
+          "description": { "type": "string" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "education": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "institution": { "type": "string" },
+          "degree": { "type": "string" },
+          "field_of_study": { "type": "string" },
+          "start_year": { "type": ["number", "string", "null"] },
+          "end_year": { "type": ["number", "string", "null"] },
+          "grade": { "type": "string" },
+          "tier": { "type": "string" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          { "type": "string" },
+          {
+            "type": "object",
+            "required": ["name"],
+            "properties": {
+              "name": { "type": "string" },
+              "proficiency": { "type": "string" },
+              "endorsements": { "type": ["number", "null"] },
+              "duration_months": { "type": ["number", "null"] }
+            },
+            "additionalProperties": true
+          }
+        ]
+      }
+    },
+    "certifications": {
+      "type": "array"
+    },
+    "languages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "language": { "type": "string" },
+          "proficiency": { "type": "string" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "redrob_signals": {
+      "type": "object",
+      "properties": {
+        "profile_completeness_score": { "type": ["number", "null"] },
+        "signup_date": { "type": ["string", "null"] },
+        "last_active_date": { "type": ["string", "null"] },
+        "open_to_work_flag": { "type": ["boolean", "null"] },
+        "profile_views_received_30d": { "type": ["number", "null"] },
+        "applications_submitted_30d": { "type": ["number", "null"] },
+        "recruiter_response_rate": { "type": ["number", "null"] },
+        "avg_response_time_hours": { "type": ["number", "null"] },
+        "skill_assessment_scores": { "type": "object" },
+        "connection_count": { "type": ["number", "null"] },
+        "endorsements_received": { "type": ["number", "null"] },
+        "notice_period_days": { "type": ["number", "null"] },
+        "expected_salary_range_inr_lpa": { "type": "object" },
+        "preferred_work_mode": { "type": ["string", "null"] },
+        "willing_to_relocate": { "type": ["boolean", "null"] },
+        "github_activity_score": { "type": ["number", "null"] },
+        "search_appearance_30d": { "type": ["number", "null"] },
+        "saved_by_recruiters_30d": { "type": ["number", "null"] },
+        "interview_completion_rate": { "type": ["number", "null"] },
+        "offer_acceptance_rate": { "type": ["number", "null"] },
+        "verified_email": { "type": ["boolean", "null"] },
+        "verified_phone": { "type": ["boolean", "null"] },
+        "linkedin_connected": { "type": ["boolean", "null"] }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}
